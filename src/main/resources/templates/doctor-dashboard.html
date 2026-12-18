@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+	
+    <h1>Doctor Dashboard</h1>
+    <h2>Welcome, Dr. <span th:text="${staff.fullName}"></span></h2>
+
+    <ul>
+        <li><a th:href="@{/patient}">View Patients</a></li>
+        <li><a th:href="@{/patient/register}">Register Patient</a></li>
+        <li><a th:href="@{/prescription}">View Prescriptions</a></li>
+        <li><a th:href="@{/prescription/add}">Create Prescription</a></li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

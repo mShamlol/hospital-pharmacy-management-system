@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Patient List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Date of birth</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th sec:authorize="hasRole('DOCTOR')">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="patient : ${patientlist}">
+                <td th:text="${patient.id}"></td>
+                <td th:text="${patient.fullName}"></td>
+                <td th:text="${patient.dateOfBirth}"></td>
+                <td th:text="${patient.gender}"></td>
+                <td th:text="${patient.phone}"></td>
+                <td sec:authorize="hasRole('DOCTOR')">
+				    <a th:href="@{/patient/edit/{id}(id=${patient.id})}">Edit</a>
+				</td>
+            </tr>
+        </tbody>
+    </table>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

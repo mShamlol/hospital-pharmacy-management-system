@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Prescription Item</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Add Medication to Prescription</h1>
+
+    <fieldset>
+        <legend>Prescription Item</legend>
+
+        <form th:action="@{/prescription-item/add}"
+              th:object="${prescriptionItemDTO}"
+              method="post">
+
+            <label for="prescriptionId">Prescription:</label>
+            <select th:field="*{prescriptionId}" required>
+                <option value="">-- Select a prescription --</option>
+                <option th:each="prescription : ${prescriptionlist}"
+                        th:value="${prescription.id}"
+                        th:text="${'Prescription #' + prescription.id
+                            + ' - ' + prescription.patient.fullName
+                            + ' (' + prescription.status + ')'}">
+                </option>
+            </select>
+
+            <label for="medicationId">Medication:</label>
+            <select th:field="*{medicationId}" required>
+                <option value="">-- Select a medication --</option>
+                <option th:each="medication : ${medicationlist}"
+                        th:value="${medication.id}"
+                        th:text="${medication.name + ' - '
+                            + medication.concentration + ' ('
+                            + medication.dosageForm + ')'}">
+                </option>
+            </select>
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" th:field="*{quantity}" min="1" required>
+
+            <label for="dosageInstructions">Dosage Instructions:</label>
+            <textarea th:field="*{dosageInstructions}" required></textarea>
+            <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+			    <p th:each="err : ${#fields.globalErrors()}"
+			       th:text="${err}"></p>
+			</div>
+
+            <button type="submit">Add Medication</button>
+
+        </form>
+    </fieldset>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

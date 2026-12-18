@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+    <nav th:fragment="navigation">
+
+        <a th:href="@{/dashboard}">Dashboard</a>
+
+        <a sec:authorize="hasAnyRole('ADMIN', 'DOCTOR')"
+           th:href="@{/patient}">Patients</a>
+
+        <a sec:authorize="hasAnyRole('ADMIN', 'DOCTOR', 'PHARMACIST')"
+           th:href="@{/prescription}">Prescriptions</a>
+
+        <a sec:authorize="hasAnyRole('ADMIN', 'PHARMACIST')"
+           th:href="@{/medication}">Medications</a>
+
+        <a sec:authorize="hasAnyRole('ADMIN', 'PHARMACIST')"
+           th:href="@{/batch}">Medication Batches</a>
+
+        <a sec:authorize="hasAnyRole('ADMIN', 'PHARMACIST')"
+           th:href="@{/logs}">Operation Logs</a>
+
+        <a sec:authorize="hasRole('ADMIN')"
+           th:href="@{/staff}">Staff</a>
+
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">Logout</button>
+        </form>
+
+    </nav>
+
+</body>
+</html>

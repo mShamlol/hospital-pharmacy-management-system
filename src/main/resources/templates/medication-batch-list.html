@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Medication Batches List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Medication Batch List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Batch Number</th>
+                <th>Stock Quantity</th>
+                <th>Expiry date</th>
+                <th>Medication</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="batch : ${batchlist}">
+                <td th:text="${batch.id}"></td>
+                <td th:text="${batch.batchNumber}"></td>
+                <td th:text="${batch.stockQuantity}"></td>
+                <td th:text="${batch.expiryDate}"></td>
+                <td th:text="${batch.medication.name}"></td>
+            </tr>
+        </tbody>
+    </table>
+	
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

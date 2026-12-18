@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add a prescription</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Add a new prescription</h1>
+	<fieldset>
+		<legend>prescription</legend>
+	    <form th:action="@{/prescription/add}" th:object="${prescriptionDTO}" method="post">
+	    	<label for="patientId">Patient:</label>
+			<select th:field="*{patientId}" required>
+			    <option value="">-- Select a patient --</option>
+			    <option th:each="patient : ${patientlist}"
+			            th:value="${patient.id}"
+			            th:text="${patient.fullName + ' - ' + patient.id}">
+			    </option>
+			</select><br>
+			<div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+			    <p th:each="err : ${#fields.globalErrors()}"
+			       th:text="${err}"></p>
+			</div>
+			<button type="submit">Add prescription</button><br>
+	    </form>
+	</fieldset>
+	
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

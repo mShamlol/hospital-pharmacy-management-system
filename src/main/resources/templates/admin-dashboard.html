@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+	
+    <h1>Admin Dashboard</h1>
+    <h2>Welcome, <span th:text="${staff.fullName}"></span></h2>
+
+    <h3>Management</h3>
+    <ul>
+        <li><a th:href="@{/staff}">Manage Staff</a></li>
+        <li><a th:href="@{/patient}">View Patients</a></li>
+        <li><a th:href="@{/medication}">Manage Medications</a></li>
+        <li><a th:href="@{/batch}">Manage Medication Batches</a></li>
+        <li><a th:href="@{/prescription}">View Prescriptions</a></li>
+        <li><a th:href="@{/logs}">Operation Logs</a></li>
+        <li><a th:href="@{/medication/add}">Add Medication</a></li>
+    	<li><a  th:href="@{/batch/add}">Add Medication Batch</a></li>
+    	<li><a  th:href="@{/staff/register}">Register new staff members</a></li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

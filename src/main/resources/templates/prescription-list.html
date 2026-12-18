@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>prescriptions List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Prescription List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Prescription ID</th>
+                <th>Patient Name</th>
+                <th>Patient ID</th>
+                <th>Doctor Name</th>
+                <th>Doctor ID</th>
+                <th>Prescription Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="prescription : ${prescriptionlist}">
+                <td th:text="${prescription.id}"></td>
+                <td th:text="${prescription.patient.fullName}"></td>
+                <td th:text="${prescription.patient.id}"></td>
+                <td th:text="${prescription.doctor.fullName}"></td>
+                <td th:text="${prescription.doctor.id}"></td>
+                <td th:text="${prescription.status}"></td>
+                <td><a th:href="@{/prescription/{id}(id=${prescription.id})}">View Details</a></td>
+            </tr>
+        </tbody>
+    </table>
+	
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

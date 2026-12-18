@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Medication List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Medication List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Dosage form</th>
+                <th>Concentration</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="medication : ${medicationlist}">
+                <td th:text="${medication.id}"></td>
+                <td th:text="${medication.name}"></td>
+                <td th:text="${medication.dosageForm}"></td>
+                <td th:text="${medication.concentration}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Prescription Details</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+    <h1>Prescription Details</h1>
+
+    <fieldset>
+        <legend>Prescription Information</legend>
+        <p><strong>Prescription ID:</strong> <span th:text="${prescription.id}"></span></p>
+        <p><strong>Patient:</strong> <span th:text="${prescription.patient.fullName}"></span></p>
+        <p><strong>Doctor:</strong> <span th:text="${prescription.doctor.fullName}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${prescription.status}"></span></p>
+    </fieldset>
+
+    <h2>Prescribed Medications</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Medication</th>
+                <th>Concentration</th>
+                <th>Dosage Form</th>
+                <th>Quantity</th>
+                <th>Instructions</th>
+                <th>Dispensing Status</th>
+                <th>Batch Number</th>
+                <th>Dispensed By</th>
+                <th>Dispensed At</th>
+                <th sec:authorize="hasRole('PHARMACIST')">Action</th>
+                <th sec:authorize="hasRole('DOCTOR')">Edit/delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="item : ${itemlist}">
+                <td th:text="${item.medication.name}"></td>
+                <td th:text="${item.medication.concentration}"></td>
+                <td th:text="${item.medication.dosageForm}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.dosageInstructions}"></td>
+
+                <td>
+				    <span th:if="${item.dispensedAt == null}">Pending</span>
+				    <span th:if="${item.dispensedAt != null}">Dispensed</span>
+				</td>
+
+                <td th:text="${item.batch != null ? item.batch.batchNumber : '-'}"></td>
+
+                <td th:text="${item.pharmacist != null ? item.pharmacist.fullName : '-'}"></td>
+
+                <td th:text="${item.dispensedAt != null ? item.dispensedAt : '-'}"></td>
+                <td sec:authorize="hasRole('PHARMACIST')"> <a th:if="${item.dispensedAt == null and prescription.status.name() == 'PENDING'}"
+				       th:href="@{/dispense/{prescriptionId}/{medicationId}
+				       (prescriptionId=${prescription.id}, medicationId=${item.medication.id})}">
+				       Dispense
+				    </a>
+   					<span th:if="${item.dispensedAt != null}">Already dispensed</span>
+				</td>
+				<td  sec:authorize="hasRole('DOCTOR')">
+						<span th:if="${prescription.status.name() == 'PENDING' and item.dispensedAt == null}">
+					        <a th:href="@{/prescription-item/edit/{prescriptionId}/{medicationId}
+					            (prescriptionId=${prescription.id}, medicationId=${item.medication.id})}">
+					            Edit
+					        </a>
+							<form th:action="@{/prescription-item/delete/{prescriptionId}/{medicationId}
+							    (prescriptionId=${prescription.id}, medicationId=${item.medication.id})}"
+							    method="post" style="display:inline;">            				
+    							<button type="submit"> Delete </button>
+			 				</form>
+    					</span>				    
+				</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(itemlist)}">
+        No medications have been added to this prescription yet.
+    </p>
+
+    <a sec:authorize="hasRole('DOCTOR')"
+	   th:if="${prescription.status.name() == 'PENDING'}"
+	   th:href="@{/prescription-item/add}">
+	    Add Medication
+	</a>
+
+    <br>
+    <a th:href="@{/prescription}">Back to Prescriptions</a>
+	
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

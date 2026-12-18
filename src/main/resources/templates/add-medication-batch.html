@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add medication batch</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Add a new medication batch</h1>
+	<fieldset>
+		<legend>Medication batch</legend>
+	    <form th:action="@{/batch/add}" th:object="${medicationBatchDTO}" method="post">
+	    	<label for="batchNumber">Batch Number:</label>
+			<input type="text" th:field="*{batchNumber}" required><br>
+			<label for="stockQuantity">Stock Quantity:</label>
+			<input type="number" th:field="*{stockQuantity}" required><br>
+			<label for="expiryDate">Expiry Date</label>
+			<input type="date" th:field="*{expiryDate}" required><br>
+			<label for="medicationId">Medication:</label>
+			<select th:field="*{medicationId}" required>
+			    <option value="">-- Select a medication --</option>
+			    <option th:each="medication : ${medicationlist}"
+			            th:value="${medication.id}"
+			            th:text="${medication.name + ' - ' + medication.concentration + ' (' + medication.dosageForm + ')'}">
+			    </option>
+			</select><br>
+			<div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+			    <p th:each="err : ${#fields.globalErrors()}"
+			       th:text="${err}"></p>
+			</div>
+			<button type="submit">Add batch</button><br>
+	    </form>
+	</fieldset>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	
+</body>
+</html>

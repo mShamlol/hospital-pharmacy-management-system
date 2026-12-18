@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Operation Logs</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Operation Logs</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Quantity Change</th>
+                <th>Details</th>
+                <th>Date and Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="log : ${loglist}">
+                <td th:text="${log.id}"></td>
+                <td th:text="${log.user.fullName}"></td>
+                <td th:text="${log.actionType}"></td>
+                <td th:text="${log.quantityChange != null ? log.quantityChange : '-'}"></td>
+                <td th:text="${log.details}"></td>
+                <td th:text="${log.createdAt}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(loglist)}">
+                <td colspan="6">No operations recorded yet.</td>
+            </tr>
+        </tbody>
+    </table>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

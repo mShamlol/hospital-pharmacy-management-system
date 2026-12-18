@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dispense Medication</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+	
+    <h1>Dispense Prescription Item</h1>
+
+    <form th:action="@{/dispense}" th:object="${dispenseDTO}" method="post">
+
+        <input type="hidden" th:field="*{prescriptionId}">
+        <input type="hidden" th:field="*{medicationId}">
+
+        <div>
+            <label>Medication Batch:</label>
+            <select th:field="*{batchId}" required>
+                <option value="">-- Select Batch --</option>
+                <option th:each="batch : ${batchlist}"
+                        th:value="${batch.id}"
+                        th:text="${batch.batchNumber + ' - Stock: ' + batch.stockQuantity + ' - Expiry: ' + batch.expiryDate}">
+                </option>
+            </select>
+        </div>
+
+        <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+			    <p th:each="err : ${#fields.globalErrors()}"
+			       th:text="${err}"></p>
+		</div>
+
+        <button type="submit">Dispense</button>
+    </form>
+
+    <a th:href="@{/prescription/{id}(id=${dispenseDTO.prescriptionId})}">Back to Prescription</a>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

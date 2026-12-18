@@ -1,0 +1,606 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap");
+
+/* ==========================================================================
+   Hospital Pharmacy Management System
+   Element-based stylesheet: works with the existing templates as they are
+   (no classes or ids required).
+   ========================================================================== */
+
+:root {
+    --green-900: #073F37;
+    --green-800: #0A5448;
+    --green-600: #0B6E5F;
+    --green-500: #138A77;
+    --mint-100: #E4F2EE;
+    --mint-50: #F0F8F6;
+    --paper: #F5F9F8;
+    --white: #FFFFFF;
+    --ink: #14302B;
+    --muted: #5B746E;
+    --line: #CCDFDA;
+    --danger: #B3261E;
+    --danger-bg: #FDECEA;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(7, 63, 55, .06), 0 10px 24px -14px rgba(7, 63, 55, .35);
+    --content: 1200px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+/* Page content sits in a centred column; nav and footer span the full width */
+body > :not(nav):not(footer) {
+    width: min(var(--content), calc(100% - 2.5rem));
+    margin-inline: auto;
+}
+
+body > br {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation
+   -------------------------------------------------------------------------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+    padding: .7rem max(1.25rem, calc((100% - var(--content)) / 2));
+    background: var(--green-900);
+    box-shadow: 0 2px 0 var(--green-600);
+}
+
+/* Pharmacy cross + name, drawn in CSS only */
+nav::before {
+    content: "Hospital Pharmacy";
+    margin-right: 1.25rem;
+    padding-left: 2.1rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: .01em;
+    color: var(--white);
+    background:
+        linear-gradient(var(--white), var(--white)) 5px 50% / 16px 6px no-repeat,
+        linear-gradient(var(--white), var(--white)) 10px 50% / 6px 16px no-repeat;
+}
+
+nav a {
+    padding: .45rem .75rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .82);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, .13);
+}
+
+nav form {
+    margin-left: auto;
+}
+
+nav button {
+    padding: .42rem .95rem;
+    font-size: .9rem;
+    color: var(--white);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .5);
+}
+
+nav button:hover {
+    background: rgba(255, 255, 255, .15);
+    border-color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   Headings
+   -------------------------------------------------------------------------- */
+h1 {
+    margin-block: 2.25rem 1rem;
+    font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    color: var(--green-800);
+}
+
+h2 {
+    margin-block: 1.75rem .75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--green-800);
+}
+
+h1 + h2 {
+    margin-top: -.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+h3 {
+    margin-block: 1.5rem .75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-600);
+}
+
+/* --------------------------------------------------------------------------
+   Links
+   -------------------------------------------------------------------------- */
+a {
+    color: var(--green-600);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--green-800);
+}
+
+body > a {
+    margin-bottom: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboards: the link list becomes a grid of tiles
+   -------------------------------------------------------------------------- */
+body > ul {
+    list-style: none;
+    padding: 0;
+    margin-block: 0 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+}
+
+body > ul li {
+    margin: 0;
+}
+
+body > ul li a {
+    display: block;
+    height: 100%;
+    padding: 1.35rem 1.25rem;
+    color: var(--green-800);
+    font-size: 1.05rem;
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--green-600);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+body > ul li a:hover {
+    color: var(--white);
+    background: var(--green-600);
+    border-color: var(--green-600);
+    border-left-color: var(--green-900);
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;
+    margin-block: .5rem 1.5rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    font-size: .95rem;
+}
+
+th,
+td {
+    padding: .75rem .85rem;
+    text-align: left;
+    vertical-align: middle;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+thead th {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--green-800);
+    background: var(--mint-100);
+    border-bottom: 2px solid var(--green-600);
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: var(--mint-50);
+}
+
+td a {
+    display: inline-block;
+    padding: .3rem .75rem;
+    font-size: .88rem;
+    color: var(--green-600);
+    text-decoration: none;
+    background: var(--mint-100);
+    border: 1px solid var(--green-600);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+td a:hover {
+    color: var(--white);
+    background: var(--green-600);
+}
+
+td span {
+    display: inline-block;
+    padding: .15rem .65rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--green-800);
+    background: var(--mint-100);
+    border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   Forms: the fieldset looks like a prescription slip
+   -------------------------------------------------------------------------- */
+fieldset {
+    margin: .5rem auto 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--green-600);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+legend {
+    padding: .2rem .9rem;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--green-600);
+    border-radius: 999px;
+}
+
+form {
+    margin: 0;
+}
+
+form br {
+    display: none;
+}
+
+label {
+    display: block;
+    margin: 1rem 0 .35rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--green-800);
+}
+
+form > div:first-child > label,
+form > label:first-child {
+    margin-top: 0;
+}
+
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not([type="submit"]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: .65rem .8rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 .3rem 0 .15rem;
+    accent-color: var(--green-600);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--green-500);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #8FD3C4;
+    outline-offset: 2px;
+    border-color: var(--green-600);
+}
+
+/* Validation messages (empty ones stay hidden) */
+form p {
+    margin: .35rem 0 0;
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--danger);
+}
+
+p:empty {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+button {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: .65rem 1.4rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--green-600);
+    border: 1px solid var(--green-600);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--green-800);
+    border-color: var(--green-800);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+nav button {
+    margin-top: 0;
+}
+
+body > form > button {
+    margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Info messages (empty lists, logout notice, login error)
+   -------------------------------------------------------------------------- */
+fieldset > p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    margin: .5rem 0;
+    padding-bottom: .5rem;
+    border-bottom: 1px dashed var(--line);
+}
+
+fieldset > p:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+fieldset > p strong {
+    min-width: 9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+body > p {
+    margin-block: .5rem 1.25rem;
+    padding: .85rem 1rem;
+    color: var(--green-800);
+    background: var(--mint-100);
+    border-left: 4px solid var(--green-600);
+    border-radius: 8px;
+}
+
+body > p[style*="red"] {
+    color: var(--danger) !important;
+    background: var(--danger-bg);
+    border-left-color: var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   Login page (the only page without a nav): a centred card
+   -------------------------------------------------------------------------- */
+body:not(:has(nav)) {
+    justify-content: center;
+    padding-block: 2rem;
+    background:
+        linear-gradient(180deg, var(--green-900) 0, var(--green-900) 330px, var(--paper) 330px);
+}
+
+body:not(:has(nav)) > :not(footer) {
+    width: min(420px, calc(100% - 2.5rem));
+}
+
+body:not(:has(nav)) > h1 {
+    margin-block: 0 .35rem;
+    font-size: 1.6rem;
+    text-align: center;
+    color: var(--white);
+}
+
+body:not(:has(nav)) > h2 {
+    margin-block: 0 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-align: center;
+    color: rgba(255, 255, 255, .8);
+}
+
+body:not(:has(nav)) > h1::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto .9rem;
+    border-radius: 12px;
+    background:
+        linear-gradient(var(--green-600), var(--green-600)) 50% 50% / 24px 8px no-repeat,
+        linear-gradient(var(--green-600), var(--green-600)) 50% 50% / 8px 24px no-repeat,
+        var(--white);
+}
+
+body:not(:has(nav)) > form {
+    padding: 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+body:not(:has(nav)) > form > div {
+    margin-bottom: 1rem;
+}
+
+body:not(:has(nav)) > form input:not([type="hidden"]) {
+    max-width: none;
+}
+
+body:not(:has(nav)) > form button {
+    width: 100%;
+    margin-top: .5rem;
+}
+
+.error-message {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border: 1px solid #fca5a5;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+footer {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 .5rem;
+    padding: 1.25rem;
+    font-size: .85rem;
+    color: var(--muted);
+    background: var(--white);
+    border-top: 1px solid var(--line);
+}
+
+footer p {
+    margin: 0;
+}
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.footer-logo {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+}
+body > :nth-last-child(2):not(footer) {
+    margin-bottom: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    nav a {
+        padding: .4rem .5rem;
+        font-size: .9rem;
+    }
+
+    nav::before {
+        margin-right: .5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    nav::before {
+        width: 100%;
+        margin: 0 0 .35rem;
+    }
+
+    nav form {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    th,
+    td {
+        padding: .65rem .75rem;
+    }
+
+    fieldset {
+        padding: 1rem;
+    }
+
+    fieldset > p strong {
+        min-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    tbody tr {
+        transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+}

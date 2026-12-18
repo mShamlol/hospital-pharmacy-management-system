@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Prescription Item</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Edit Prescribed Medication</h1>
+
+    <fieldset>
+        <legend>Prescription Item Information</legend>
+
+        <form th:action="@{/prescription-item/edit/{prescriptionId}/{medicationId}
+                    (prescriptionId=${prescriptionId}, medicationId=${medicationId})}"
+              th:object="${prescriptionItemDTO}"
+              method="post">
+
+            <input type="hidden" th:field="*{prescriptionId}">
+            <input type="hidden" th:field="*{medicationId}">
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" th:field="*{quantity}" min="1" required><br>
+
+            <label for="dosageInstructions">Dosage Instructions:</label>
+            <textarea th:field="*{dosageInstructions}" required></textarea><br>
+
+            <div th:if="${#fields.hasErrors('*')}" class="error-message">
+                <ul>
+                    <li th:each="err : ${#fields.errors('*')}"
+                        th:text="${err}"></li>
+                </ul>
+            </div>
+
+            <button type="submit">Save Changes</button>
+            <a th:href="@{/prescription}">Cancel</a>
+
+        </form>
+    </fieldset>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Staff List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="staff : ${staffList}">
+                <td th:text="${staff.id}"></td>
+                <td th:text="${staff.fullName}"></td>
+                <td th:text="${staff.email}"></td>
+                <td th:text="${staff.role}"></td>
+            </tr>
+        </tbody>
+    </table>
+	
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

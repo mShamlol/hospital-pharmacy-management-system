@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Staff</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+	<div th:replace="~{fragments/navigation :: navigation}"></div>
+	
+    <h1>Register a new staff member</h1>
+	<fieldset>
+		<legend>Registration</legend>
+	    <form th:action="@{/staff/register}" th:object="${staffDTO}" method="post">
+	    	<label for="fullName">Full Name:</label>
+			<input type="text" th:field="*{fullName}" required><br>
+			<label for="email">Email:</label>
+			<input type="email" th:field="*{email}" required><br>
+			<label for="password">Password:</label>
+			<input type="password" th:field="*{password}" required><br>
+			<label for="role">Role:</label>
+			<select th:field="*{role}" required>
+			    <option value="">Select a role</option>
+			    <option value="ADMIN">Admin</option>
+			    <option value="DOCTOR">Doctor</option>
+			    <option value="PHARMACIST">Pharmacist</option>
+			</select><br>
+			<div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+			    <p th:each="err : ${#fields.globalErrors()}"
+			       th:text="${err}"></p>
+			</div>
+			<button type="submit">Register</button><br>
+	    </form>
+	</fieldset>
+	
+	<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

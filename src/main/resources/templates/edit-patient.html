@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Patient</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/logo.png}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/navigation :: navigation}"></div>
+
+    <h1>Edit Patient Information</h1>
+
+    <fieldset>
+        <legend>Patient Information</legend>
+
+        <form th:action="@{/patient/edit/{id}(id=${patientId})}" th:object="${patientDTO}" method="post">
+
+            <label for="fullName">Full Name:</label>
+            <input type="text" th:field="*{fullName}" required><br>
+
+            <label for="dateOfBirth">Date of Birth:</label>
+            <input type="date" th:field="*{dateOfBirth}" required><br>
+
+            <label for="gender">Gender:</label>
+            <input type="radio" th:field="*{gender}" value="male" required> male
+            <input type="radio" th:field="*{gender}" value="female" required> female<br>
+
+            <label for="phone">Phone number:</label>
+            <input type="tel" th:field="*{phone}" required><br>
+
+            <div th:if="${#fields.hasErrors('*')}" class="error-message">
+                <ul>
+                    <li th:each="err : ${#fields.errors('*')}"
+                        th:text="${err}"></li>
+                </ul>
+            </div>
+
+            <button type="submit">Save Changes</button>
+            <a th:href="@{/patient}">Cancel</a>
+
+        </form>
+    </fieldset>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
