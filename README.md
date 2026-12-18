@@ -90,11 +90,8 @@ Configure the following variables before running the application:
 
 | Variable | Purpose |
 |---|---|
-| `DB_PASSWORD` | H2 database password |
 | `GMAIL_USERNAME` | Gmail account used to send emails |
 | `GMAIL_APP_PASSWORD` | Gmail application password |
-
-Never commit actual credentials or application passwords to GitHub.
 
 ### 4. Run the application
 
